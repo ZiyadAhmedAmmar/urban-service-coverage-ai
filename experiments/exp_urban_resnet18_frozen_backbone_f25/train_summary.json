@@ -1,0 +1,34 @@
+{
+  "run_name": "exp_urban_resnet18_frozen_backbone_f25",
+  "arch": "resnet18",
+  "device": "cpu",
+  "seed": 42,
+  "transfer_info": {
+    "transfer_mode": "frozen_backbone",
+    "source_checkpoint": "C:\\Users\\ZBook\\Desktop\\urban-service-coverage-ai\\checkpoints\\exp_source_resnet18_full_finetune\\best.pt",
+    "weights_loaded": true,
+    "backbone_origin": "source_checkpoint:best.pt"
+  },
+  "model_spec": {
+    "name": "resnet18",
+    "num_classes": 3,
+    "pretrained": true,
+    "weights_origin": "source_checkpoint:best.pt",
+    "total_params": 11178051,
+    "trainable_params": 1539,
+    "approx_size_mb": 42.64
+  },
+  "train_fraction": 0.25,
+  "use_augmentation": true,
+  "epochs_completed": 5,
+  "best_val_loss": 0.02987,
+  "best_val_acc": 0.98889,
+  "total_training_seconds": 463.98,
+  "best_checkpoint": "C:\\Users\\ZBook\\Desktop\\urban-service-coverage-ai\\checkpoints\\exp_urban_resnet18_frozen_backbone_f25\\best.pt",
+  "checkpoint_disk_mb": 42.72,
+  "class_names": [
+    "dense_urban",
+    "less_dense_or_industrial",
+    "non_urban"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "run_name": "exp_urban_resnet18_frozen_backbone_f100",
+  "arch": "resnet18",
+  "split": "test",
+  "num_samples": 4050,
+  "device": "cpu",
+  "accuracy": 0.99432,
+  "accuracy_ci95": {
+    "low": 0.9921,
+    "high": 0.99667
+  },
+  "precision_macro": 0.99184,
+  "recall_macro": 0.99252,
+  "f1_macro": 0.99217,
+  "f1_macro_ci95": {
+    "low": 0.98865,
+    "high": 0.99547
+  },
+  "f1_weighted": 0.99433,
+  "mean_inference_ms_per_image": 4.284,
+  "class_names": [
+    "dense_urban",
+    "less_dense_or_industrial",
+    "non_urban"
+  ],
+  "confusion_matrix": [
+    [
+      446,
+      3,
+      1
+    ],
+    [
+      1,
+      743,
+      6
+    ],
+    [
+      0,
+      12,
+      2838
+    ]
+  ],
+  "per_class_metrics": {
+    "dense_urban": {
+      "precision": 0.9977628635346756,
+      "recall": 0.9911111111111112,
+      "f1-score": 0.9944258639910813,
+      "support": 450.0
+    },
+    "less_dense_or_industrial": {
+      "precision": 0.9802110817941952,
+      "recall": 0.9906666666666667,
+      "f1-score": 0.9854111405835544,
+      "support": 750.0
+    },
+    "non_urban": {
+      "precision": 0.9975395430579965,
+      "recall": 0.9957894736842106,
+      "f1-score": 0.9966637401229148,
+      "support": 2850.0
+    },
+    "accuracy": 0.994320987654321,
+    "macro avg": {
+      "precision": 0.991837829462289,
+      "recall": 0.9925224171539963,
+      "f1-score": 0.9921669148991835,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.9943553821361828,
+      "recall": 0.994320987654321,
+      "f1-score": 0.9943312724898665,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix_plot": "C:\\Users\\ZBook\\Desktop\\urban-service-coverage-ai\\experiments\\exp_urban_resnet18_frozen_backbone_f100\\confusion_matrix_test.png"
+}

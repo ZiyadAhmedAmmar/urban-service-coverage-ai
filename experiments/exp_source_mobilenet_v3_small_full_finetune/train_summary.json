@@ -1,0 +1,41 @@
+{
+  "run_name": "exp_source_mobilenet_v3_small_full_finetune",
+  "arch": "mobilenet_v3_small",
+  "device": "cpu",
+  "seed": 42,
+  "transfer_info": {
+    "transfer_mode": "full_finetune",
+    "source_checkpoint": null,
+    "weights_loaded": true,
+    "backbone_origin": "torchvision:MobileNet_V3_Small_Weights.IMAGENET1K_V1 (BSD-3-Clause)"
+  },
+  "model_spec": {
+    "name": "mobilenet_v3_small",
+    "num_classes": 10,
+    "pretrained": true,
+    "weights_origin": "torchvision:MobileNet_V3_Small_Weights.IMAGENET1K_V1 (BSD-3-Clause)",
+    "total_params": 1528106,
+    "trainable_params": 1528106,
+    "approx_size_mb": 5.83
+  },
+  "train_fraction": 1.0,
+  "use_augmentation": true,
+  "epochs_completed": 5,
+  "best_val_loss": 0.20883,
+  "best_val_acc": 0.92617,
+  "total_training_seconds": 819.2,
+  "best_checkpoint": "C:\\Users\\ZBook\\Desktop\\urban-service-coverage-ai\\checkpoints\\exp_source_mobilenet_v3_small_full_finetune\\best.pt",
+  "checkpoint_disk_mb": 17.7,
+  "class_names": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "run_name": "exp_source_resnet18_full_finetune",
+  "arch": "resnet18",
+  "device": "cpu",
+  "seed": 42,
+  "transfer_info": {
+    "transfer_mode": "full_finetune",
+    "source_checkpoint": null,
+    "weights_loaded": true,
+    "backbone_origin": "torchvision:ResNet18_Weights.IMAGENET1K_V1 (BSD-3-Clause)"
+  },
+  "model_spec": {
+    "name": "resnet18",
+    "num_classes": 10,
+    "pretrained": true,
+    "weights_origin": "torchvision:ResNet18_Weights.IMAGENET1K_V1 (BSD-3-Clause)",
+    "total_params": 11181642,
+    "trainable_params": 11181642,
+    "approx_size_mb": 42.65
+  },
+  "train_fraction": 1.0,
+  "use_augmentation": true,
+  "epochs_completed": 5,
+  "best_val_loss": 0.08847,
+  "best_val_acc": 0.97235,
+  "total_training_seconds": 2342.22,
+  "best_checkpoint": "C:\\Users\\ZBook\\Desktop\\urban-service-coverage-ai\\checkpoints\\exp_source_resnet18_full_finetune\\best.pt",
+  "checkpoint_disk_mb": 128.07,
+  "class_names": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ]
+}

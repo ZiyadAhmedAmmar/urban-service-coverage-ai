@@ -1,0 +1,6 @@
+{
+  "selected_device": "cpu",
+  "torch_version": "2.6.0+cu124",
+  "cuda_available": false,
+  "cpu_count": 8
+}

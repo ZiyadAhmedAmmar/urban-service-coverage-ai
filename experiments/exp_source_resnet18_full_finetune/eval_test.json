@@ -1,0 +1,231 @@
+{
+  "run_name": "exp_source_resnet18_full_finetune",
+  "arch": "resnet18",
+  "split": "test",
+  "num_samples": 4050,
+  "device": "cpu",
+  "accuracy": 0.97877,
+  "accuracy_ci95": {
+    "low": 0.97358,
+    "high": 0.98321
+  },
+  "precision_macro": 0.97799,
+  "recall_macro": 0.97776,
+  "f1_macro": 0.97784,
+  "f1_macro_ci95": {
+    "low": 0.97238,
+    "high": 0.9823
+  },
+  "f1_weighted": 0.97874,
+  "mean_inference_ms_per_image": 4.828,
+  "class_names": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "confusion_matrix": [
+    [
+      433,
+      0,
+      1,
+      2,
+      0,
+      3,
+      8,
+      0,
+      0,
+      3
+    ],
+    [
+      0,
+      448,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      441,
+      1,
+      0,
+      4,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      367,
+      1,
+      1,
+      0,
+      0,
+      6,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      3,
+      371,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      5,
+      2,
+      3,
+      0,
+      0,
+      289,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      6,
+      1,
+      9,
+      2,
+      0,
+      1,
+      354,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      447,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      7,
+      0,
+      1,
+      0,
+      0,
+      365,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      449
+    ]
+  ],
+  "per_class_metrics": {
+    "AnnualCrop": {
+      "precision": 0.9730337078651685,
+      "recall": 0.9622222222222222,
+      "f1-score": 0.9675977653631285,
+      "support": 450.0
+    },
+    "Forest": {
+      "precision": 0.9911504424778761,
+      "recall": 0.9955555555555555,
+      "f1-score": 0.9933481152993349,
+      "support": 450.0
+    },
+    "HerbaceousVegetation": {
+      "precision": 0.9649890590809628,
+      "recall": 0.98,
+      "f1-score": 0.9724366041896362,
+      "support": 450.0
+    },
+    "Highway": {
+      "precision": 0.9607329842931938,
+      "recall": 0.9786666666666667,
+      "f1-score": 0.9696169088507266,
+      "support": 375.0
+    },
+    "Industrial": {
+      "precision": 0.9893333333333333,
+      "recall": 0.9893333333333333,
+      "f1-score": 0.9893333333333333,
+      "support": 375.0
+    },
+    "Pasture": {
+      "precision": 0.9633333333333334,
+      "recall": 0.9633333333333334,
+      "f1-score": 0.9633333333333334,
+      "support": 300.0
+    },
+    "PermanentCrop": {
+      "precision": 0.9698630136986301,
+      "recall": 0.944,
+      "f1-score": 0.9567567567567568,
+      "support": 375.0
+    },
+    "Residential": {
+      "precision": 0.9955456570155902,
+      "recall": 0.9933333333333333,
+      "f1-score": 0.9944382647385984,
+      "support": 450.0
+    },
+    "River": {
+      "precision": 0.9785522788203753,
+      "recall": 0.9733333333333334,
+      "f1-score": 0.9759358288770054,
+      "support": 375.0
+    },
+    "SeaLake": {
+      "precision": 0.9933628318584071,
+      "recall": 0.9977777777777778,
+      "f1-score": 0.9955654101995566,
+      "support": 450.0
+    },
+    "accuracy": 0.9787654320987654,
+    "macro avg": {
+      "precision": 0.9779896641776871,
+      "recall": 0.9777555555555555,
+      "f1-score": 0.977836232094141,
+      "support": 4050.0
+    },
+    "weighted avg": {
+      "precision": 0.9787820661823894,
+      "recall": 0.9787654320987654,
+      "f1-score": 0.9787382302067402,
+      "support": 4050.0
+    }
+  },
+  "confusion_matrix_plot": "C:\\Users\\ZBook\\Desktop\\urban-service-coverage-ai\\experiments\\exp_source_resnet18_full_finetune\\confusion_matrix_test.png"
+}

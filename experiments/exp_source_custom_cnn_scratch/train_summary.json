@@ -1,0 +1,41 @@
+{
+  "run_name": "exp_source_custom_cnn_scratch",
+  "arch": "custom_cnn",
+  "device": "cpu",
+  "seed": 42,
+  "transfer_info": {
+    "transfer_mode": "scratch",
+    "source_checkpoint": null,
+    "weights_loaded": false,
+    "backbone_origin": "random_init"
+  },
+  "model_spec": {
+    "name": "custom_cnn",
+    "num_classes": 10,
+    "pretrained": false,
+    "weights_origin": "random_init",
+    "total_params": 1207402,
+    "trainable_params": 1207402,
+    "approx_size_mb": 4.61
+  },
+  "train_fraction": 1.0,
+  "use_augmentation": true,
+  "epochs_completed": 5,
+  "best_val_loss": 0.23994,
+  "best_val_acc": 0.91407,
+  "total_training_seconds": 1936.56,
+  "best_checkpoint": "C:\\Users\\ZBook\\Desktop\\urban-service-coverage-ai\\checkpoints\\exp_source_custom_cnn_scratch\\best.pt",
+  "checkpoint_disk_mb": 13.86,
+  "class_names": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ]
+}

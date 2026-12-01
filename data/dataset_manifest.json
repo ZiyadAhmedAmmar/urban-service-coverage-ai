@@ -1,0 +1,140 @@
+{
+  "budget_limit_mb": 500.0,
+  "last_verified_utc": "2026-11-29T23:55:49.550567+00:00",
+  "total_downloaded_mb": 190.213,
+  "total_extracted_mb": 87.59,
+  "total_combined_mb": 277.803,
+  "within_budget": true,
+  "datasets": [
+    {
+      "id": "eurosat_rgb",
+      "name": "EuroSAT RGB",
+      "enabled": true,
+      "source_url": "https://huggingface.co/datasets/torchgeo/eurosat/resolve/c877bcd43f099cd0196738f714544e355477f3fd/EuroSAT.zip",
+      "license": "Copernicus Sentinel Data Terms (Open)",
+      "reported_compressed_mb": 94.7,
+      "reported_extracted_mb": 90.3,
+      "actual_downloaded_bytes": 94280567,
+      "actual_extracted_bytes": 91844360,
+      "num_images": 27000,
+      "num_classes": 10,
+      "image_dimensions": "64x64x3",
+      "annotation_format": "class_directory_folders",
+      "geographic_source": "34 European countries (Sentinel-2)",
+      "role": "source_domain_training",
+      "splits": [
+        "train",
+        "val",
+        "test"
+      ],
+      "verified": true
+    },
+    {
+      "id": "sanaa_sentinel2",
+      "name": "Sana'a Sentinel-2 L2A Visual COG (Clipped Pilot)",
+      "enabled": true,
+      "source_url": "https://earth-search.aws.element84.com/v1",
+      "license": "Copernicus Sentinel Data Terms (Open)",
+      "reported_compressed_mb": null,
+      "reported_extracted_mb": null,
+      "actual_downloaded_bytes": 5698796,
+      "actual_extracted_bytes": 5698796,
+      "num_images": null,
+      "num_classes": null,
+      "image_dimensions": "clipped_geotiff_64x64_tiles",
+      "annotation_format": "unlabeled_inference_with_gis_overlay",
+      "geographic_source": "Sana'a, Yemen (Pilot BBox 44.14..44.27E, 15.29..15.42N)",
+      "role": "target_domain_pilot_and_gis_overlay",
+      "splits": [
+        "spatial_block_test"
+      ],
+      "verified": true
+    },
+    {
+      "id": "sanaa_osm",
+      "name": "Sana'a OpenStreetMap Facilities & Road Network",
+      "enabled": true,
+      "source_url": "https://overpass-api.de/api/interpreter",
+      "license": "ODbL (OpenStreetMap Contributors)",
+      "reported_compressed_mb": null,
+      "reported_extracted_mb": null,
+      "actual_downloaded_bytes": 7776584,
+      "actual_extracted_bytes": 7776584,
+      "num_images": null,
+      "num_classes": null,
+      "image_dimensions": "vector_geojson",
+      "annotation_format": "osm_tags_geojson",
+      "geographic_source": "Sana'a, Yemen",
+      "role": "gis_service_coverage_and_weak_urban_context",
+      "splits": [
+        "evaluation_overlay"
+      ],
+      "verified": true
+    },
+    {
+      "id": "dhamar_sentinel2",
+      "name": "Dhamar Sentinel-2 L2A Visual COG (Central Plateau Pilot)",
+      "enabled": true,
+      "source_url": "https://earth-search.aws.element84.com/v1",
+      "license": "Copernicus Sentinel Data Terms (Open)",
+      "reported_compressed_mb": null,
+      "reported_extracted_mb": null,
+      "actual_downloaded_bytes": 40703301,
+      "actual_extracted_bytes": 40703301,
+      "num_images": null,
+      "num_classes": null,
+      "image_dimensions": "clipped_geotiff_64x64_tiles",
+      "annotation_format": "unlabeled_inference_with_gis_overlay",
+      "geographic_source": "Dhamar, Yemen (Central Plateau BBox 44.20..44.55E, 14.40..14.75N)",
+      "role": "target_domain_pilot_and_gis_overlay",
+      "splits": [
+        "spatial_block_test"
+      ],
+      "verified": true
+    },
+    {
+      "id": "dhamar_osm",
+      "name": "Dhamar Governorate OpenStreetMap Facilities & Road Network",
+      "enabled": true,
+      "source_url": "https://overpass-api.de/api/interpreter",
+      "license": "ODbL (OpenStreetMap Contributors)",
+      "reported_compressed_mb": null,
+      "reported_extracted_mb": null,
+      "actual_downloaded_bytes": 50994048,
+      "actual_extracted_bytes": 50994048,
+      "num_images": null,
+      "num_classes": null,
+      "image_dimensions": "vector_geojson",
+      "annotation_format": "osm_tags_geojson",
+      "geographic_source": "Dhamar Governorate, Yemen (43.50..44.83E, 14.00..15.33N)",
+      "role": "gis_service_coverage_and_weak_urban_context",
+      "splits": [
+        "evaluation_overlay"
+      ],
+      "verified": true
+    },
+    {
+      "id": "uc_merced",
+      "name": "UC Merced Land Use Dataset (Optional)",
+      "enabled": false,
+      "source_url": "http://weegee.vision.ucmerced.edu/datasets/UCMerced_LandUse.zip",
+      "license": "USGS Public Domain / Research",
+      "reported_compressed_mb": 317.0,
+      "reported_extracted_mb": 330.0,
+      "actual_downloaded_bytes": 0,
+      "actual_extracted_bytes": 0,
+      "num_images": 2100,
+      "num_classes": 21,
+      "image_dimensions": "256x256x3",
+      "annotation_format": "class_directory_folders",
+      "geographic_source": "United States (USGS National Map Urban Area Imagery)",
+      "role": "optional_cross_region_labeled_target_benchmark",
+      "splits": [
+        "train",
+        "val",
+        "test"
+      ],
+      "verified": false
+    }
+  ]
+}

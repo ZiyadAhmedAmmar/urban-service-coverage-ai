@@ -1,0 +1,165 @@
+project:
+  name: "urban-service-coverage-ai"
+  seed: 42
+  log_level: "INFO"
+
+paths:
+  data_raw: "data/raw"
+  data_processed: "data/processed"
+  data_splits: "data/splits"
+  manifest_path: "data/dataset_manifest.json"
+  checkpoints_dir: "checkpoints"
+  experiments_dir: "experiments"
+  reports_dir: "reports"
+
+dataset_budget:
+  hard_limit_mb: 500.0
+  target_min_mb: 300.0
+  target_max_mb: 450.0
+  safety_margin_mb: 50.0
+
+datasets:
+  eurosat_rgb:
+    enabled: true
+    name: "EuroSAT RGB"
+    role: "source_domain_training"
+    # Official torchgeo/torchvision HuggingFace mirror (MD5 c8fa014336c82ac7804f0398fcb19387) & DFKI fallback
+    urls:
+      - "https://huggingface.co/datasets/torchgeo/eurosat/resolve/c877bcd43f099cd0196738f714544e355477f3fd/EuroSAT.zip"
+      - "https://madm.dfki.de/files/sentinel/EuroSAT.zip"
+    archive_name: "EuroSAT_RGB.zip"
+    extract_subdir: "eurosat_rgb"
+    expected_compressed_mb: 94.7
+    expected_extracted_mb: 90.3
+    license: "Copernicus Sentinel Data Terms (Open)"
+    image_size: 64
+    num_classes: 10
+    urban_class_mapping:
+      # Maps 10 EuroSAT classes into 3 coarse urban-density indicators
+      Residential: "dense_urban"
+      Industrial: "less_dense_or_industrial"
+      Highway: "less_dense_or_industrial"
+      AnnualCrop: "non_urban"
+      Forest: "non_urban"
+      HerbaceousVegetation: "non_urban"
+      Pasture: "non_urban"
+      PermanentCrop: "non_urban"
+      River: "non_urban"
+      SeaLake: "non_urban"
+
+  uc_merced:
+    enabled: false  # Optional secondary labeled benchmark (~239 MB); enable if desired while keeping total < 500 MB
+    name: "UC Merced Land Use"
+    role: "optional_cross_region_labeled_benchmark"
+    urls:
+      - "http://weegee.vision.ucmerced.edu/datasets/UCMerced_LandUse.zip"
+    archive_name: "UCMerced_LandUse.zip"
+    extract_subdir: "uc_merced"
+    expected_compressed_mb: 317.0
+    expected_extracted_mb: 330.0
+    license: "USGS Public Domain / Research"
+    image_size: 256
+    num_classes: 21
+
+pilot_regions:
+  sanaa:
+    display_name: "Sana'a, Yemen (Pilot)"
+    sentinel2:
+      enabled: true
+      stac_api_url: "https://earth-search.aws.element84.com/v1"
+      collection: "sentinel-2-l2a"
+      # Central Sana'a pilot bounding box [min_lon, min_lat, max_lon, max_lat]
+      bbox: [44.14, 15.29, 44.27, 15.42]
+      datetime_range: "2024-01-01/2025-12-31"
+      max_cloud_cover_pct: 5.0
+      asset_key: "visual"
+      output_tif: "sanaa_pilot/sanaa_sentinel2_visual.tif"
+      tile_size_px: 64
+      tile_stride_px: 64
+      license: "Copernicus Sentinel Data Terms (Open)"
+    osm:
+      enabled: true
+      overpass_url: "https://overpass-api.de/api/interpreter"
+      bbox: [44.14, 15.29, 44.27, 15.42]
+      output_dir: "sanaa_osm"
+      license: "ODbL (OpenStreetMap Contributors)"
+
+  dhamar:
+    display_name: "Dhamar Governorate, Yemen"
+    sentinel2:
+      enabled: true
+      stac_api_url: "https://earth-search.aws.element84.com/v1"
+      collection: "sentinel-2-l2a"
+      # Central Dhamar plateau (Dhamar City, Ma'bar/Jahran, Anss) at 10m resolution
+      bbox: [44.20, 14.40, 44.55, 14.75]
+      datetime_range: "2024-01-01/2025-12-31"
+      max_cloud_cover_pct: 5.0
+      asset_key: "visual"
+      output_tif: "dhamar_pilot/dhamar_sentinel2_visual.tif"
+      tile_size_px: 64
+      tile_stride_px: 64
+      license: "Copernicus Sentinel Data Terms (Open)"
+    osm:
+      enabled: true
+      overpass_url: "https://overpass-api.de/api/interpreter"
+      # Full Dhamar Governorate bounding box for facilities & road network
+      bbox: [43.50, 14.00, 44.83, 15.33]
+      output_dir: "dhamar_osm"
+      license: "ODbL (OpenStreetMap Contributors)"
+
+preprocessing:
+  target_image_size: 64
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  spatial_block_size_deg: 0.02
+  enable_dedup: true
+  augmentation:
+    horizontal_flip_p: 0.5
+    vertical_flip_p: 0.5
+    random_90_rotation: true
+    color_jitter:
+      brightness: 0.1
+      contrast: 0.1
+      saturation: 0.1
+      hue: 0.02
+
+models:
+  architectures:
+    - "custom_cnn"
+    - "resnet18"
+    - "efficientnet_b0"
+    - "mobilenet_v3_small"
+  pretrained_source: "torchvision_imagenet1k"
+
+training:
+  batch_size: 64
+  num_workers: 2
+  epochs: 15
+  learning_rate: 0.001
+  backbone_lr_multiplier: 0.1
+  weight_decay: 0.0001
+  early_stopping_patience: 5
+  scheduler: "cosine"
+  data_efficiency_fractions: [0.10, 0.25, 0.50, 1.00]
+  transfer_modes:
+    - "scratch"
+    - "frozen_backbone"
+    - "partial_finetune"
+    - "full_finetune"
+
+evaluation:
+  bootstrap_samples: 500
+  confidence_level: 0.95
+
+gis:
+  projected_crs: "EPSG:32638"  # UTM Zone 38N (covers Sana'a, Yemen)
+  default_radii_meters: [500, 1000, 2000]
+  facility_categories:
+    health: ["hospital", "clinic", "doctors", "pharmacy"]
+    school: ["school", "kindergarten", "college", "university"]
+    public_facility: ["community_centre", "townhall", "police", "fire_station", "post_office", "library"]
+  assumptions_note: >-
+    Coverage radii (500m, 1000m, 2000m) are configurable planning-support thresholds,
+    not validated clinical or educational access standards. OSM completeness in Sana'a
+    may be partial; terrain, traffic, cost, and facility capacity are not modeled.

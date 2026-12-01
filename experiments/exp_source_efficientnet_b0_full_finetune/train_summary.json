@@ -1,0 +1,41 @@
+{
+  "run_name": "exp_source_efficientnet_b0_full_finetune",
+  "arch": "efficientnet_b0",
+  "device": "cpu",
+  "seed": 42,
+  "transfer_info": {
+    "transfer_mode": "full_finetune",
+    "source_checkpoint": null,
+    "weights_loaded": true,
+    "backbone_origin": "torchvision:EfficientNet_B0_Weights.IMAGENET1K_V1 (BSD-3-Clause)"
+  },
+  "model_spec": {
+    "name": "efficientnet_b0",
+    "num_classes": 10,
+    "pretrained": true,
+    "weights_origin": "torchvision:EfficientNet_B0_Weights.IMAGENET1K_V1 (BSD-3-Clause)",
+    "total_params": 4020358,
+    "trainable_params": 4020358,
+    "approx_size_mb": 15.34
+  },
+  "train_fraction": 1.0,
+  "use_augmentation": true,
+  "epochs_completed": 5,
+  "best_val_loss": 0.09783,
+  "best_val_acc": 0.97012,
+  "total_training_seconds": 2316.18,
+  "best_checkpoint": "C:\\Users\\ZBook\\Desktop\\urban-service-coverage-ai\\checkpoints\\exp_source_efficientnet_b0_full_finetune\\best.pt",
+  "checkpoint_disk_mb": 46.41,
+  "class_names": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ]
+}
