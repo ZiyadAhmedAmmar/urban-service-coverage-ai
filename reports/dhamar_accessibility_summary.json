@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "num_tiles": 3540,
+  "num_urban_flagged_tiles": 65,
+  "num_facilities": 1162,
+  "facilities_by_category": {
+    "health": 856,
+    "school": 242,
+    "public_facility": 64
+  },
+  "mean_euclidean_nearest_m": 2866.7,
+  "median_euclidean_nearest_m": 2784.6,
+  "urban_tile_coverage_pct_by_radius": {
+    "500m": 40.0,
+    "1000m": 50.77,
+    "2000m": 66.15
+  },
+  "road_network_distance_computed": true,
+  "limitations": [
+    "OpenStreetMap facility completeness in Sana'a may be partial.",
+    "Euclidean and OSM-graph distances do not account for elevation, road conditions, checkpoints, or facility capacity.",
+    "Satellite-derived urban indicators reflect visual built-up appearance only, not population or socioeconomic need."
+  ],
+  "region": "dhamar",
+  "display_name": "Dhamar Governorate, Yemen"
+}
